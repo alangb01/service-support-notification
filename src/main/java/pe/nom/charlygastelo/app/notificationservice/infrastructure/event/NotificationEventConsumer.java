@@ -24,6 +24,13 @@ import pe.nom.charlygastelo.app.shared.avro.dto.MovementCreatedEvent;
 import pe.nom.charlygastelo.app.shared.avro.dto.TransactionCompletedEvent;
 import pe.nom.charlygastelo.app.shared.avro.dto.TransactionCreatedEvent;
 import pe.nom.charlygastelo.app.shared.avro.dto.TransactionFailedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletCreatedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletDeletedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletLinkedDebitCardEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletUpdatedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletUnlinkedDebitCardEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.YankiPaymentCompletedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.YankiPaymentFailedEvent;
 
 @Slf4j
 @Component
@@ -171,6 +178,76 @@ public class NotificationEventConsumer {
                 MovementCreatedEvent.class,
                 MovementCreatedEvent.getClassSchema(),
                 mapper::fromMovementCreated
+        );
+    }
+
+    @KafkaListener(topics = "${topic.wallet-created}", groupId = "notification-service")
+    public void consumeWalletCreated(String message) {
+        consume(
+                message,
+                WalletCreatedEvent.class,
+                WalletCreatedEvent.getClassSchema(),
+                mapper::fromWalletCreated
+        );
+    }
+
+    @KafkaListener(topics = "${topic.wallet-updated}", groupId = "notification-service")
+    public void consumeWalletUpdated(String message) {
+        consume(
+                message,
+                WalletUpdatedEvent.class,
+                WalletUpdatedEvent.getClassSchema(),
+                mapper::fromWalletUpdated
+        );
+    }
+
+    @KafkaListener(topics = "${topic.wallet-deleted}", groupId = "notification-service")
+    public void consumeWalletDeleted(String message) {
+        consume(
+                message,
+                WalletDeletedEvent.class,
+                WalletDeletedEvent.getClassSchema(),
+                mapper::fromWalletDeleted
+        );
+    }
+
+    @KafkaListener(topics = "${topic.wallet-linked-debit-card}", groupId = "notification-service")
+    public void consumeWalletLinkedDebitCard(String message) {
+        consume(
+                message,
+                WalletLinkedDebitCardEvent.class,
+                WalletLinkedDebitCardEvent.getClassSchema(),
+                mapper::fromWalletLinkedDebitCard
+        );
+    }
+
+    @KafkaListener(topics = "${topic.wallet-unlinked-debit-card}", groupId = "notification-service")
+    public void consumeWalletUnlinkedDebitCard(String message) {
+        consume(
+                message,
+                WalletUnlinkedDebitCardEvent.class,
+                WalletUnlinkedDebitCardEvent.getClassSchema(),
+                mapper::fromWalletUnlinkedDebitCard
+        );
+    }
+
+    @KafkaListener(topics = "${topic.yanki-payment-completed}", groupId = "notification-service")
+    public void consumeYankiPaymentCompleted(String message) {
+        consume(
+                message,
+                YankiPaymentCompletedEvent.class,
+                YankiPaymentCompletedEvent.getClassSchema(),
+                mapper::fromYankiPaymentCompleted
+        );
+    }
+
+    @KafkaListener(topics = "${topic.yanki-payment-failed}", groupId = "notification-service")
+    public void consumeYankiPaymentFailed(String message) {
+        consume(
+                message,
+                YankiPaymentFailedEvent.class,
+                YankiPaymentFailedEvent.getClassSchema(),
+                mapper::fromYankiPaymentFailed
         );
     }
 

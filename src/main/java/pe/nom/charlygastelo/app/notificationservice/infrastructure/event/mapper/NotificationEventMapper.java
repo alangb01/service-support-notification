@@ -26,6 +26,13 @@ import pe.nom.charlygastelo.app.shared.avro.dto.NotificationSentEvent;
 import pe.nom.charlygastelo.app.shared.avro.dto.TransactionCompletedEvent;
 import pe.nom.charlygastelo.app.shared.avro.dto.TransactionCreatedEvent;
 import pe.nom.charlygastelo.app.shared.avro.dto.TransactionFailedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletCreatedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletUpdatedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletDeletedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletLinkedDebitCardEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.WalletUnlinkedDebitCardEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.YankiPaymentCompletedEvent;
+import pe.nom.charlygastelo.app.shared.avro.dto.YankiPaymentFailedEvent;
 
 @Component
 public class NotificationEventMapper {
@@ -238,6 +245,83 @@ public class NotificationEventMapper {
                 LocalDateTime.now(),
                 null,
                 null
+        );
+    }
+
+    public Notification fromWalletCreated(WalletCreatedEvent event) {
+        return build(
+                event.getDocumentNumber().toString(),
+                NotificationType.WALLET_CREATED,
+                "Yanki wallet created",
+                "Your Yanki wallet was created successfully.",
+                event.getEventId().toString(),
+                event.getSource().toString()
+        );
+    }
+
+    public Notification fromWalletUpdated(WalletUpdatedEvent event) {
+        return build(
+                event.getPhone().toString(),
+                NotificationType.WALLET_UPDATED,
+                "Yanki wallet updated",
+                "Your Yanki wallet information was updated.",
+                event.getEventId().toString(),
+                event.getSource().toString()
+        );
+    }
+
+    public Notification fromWalletDeleted(WalletDeletedEvent event) {
+        return build(
+                event.getPhone().toString(),
+                NotificationType.WALLET_DELETED,
+                "Yanki wallet deleted",
+                "Your Yanki wallet was deleted.",
+                event.getEventId().toString(),
+                event.getSource().toString()
+        );
+    }
+
+    public Notification fromWalletLinkedDebitCard(WalletLinkedDebitCardEvent event) {
+        return build(
+                event.getPhone().toString(),
+                NotificationType.WALLET_LINKED_DEBIT_CARD,
+                "Debit card linked",
+                "Your debit card has been linked to your Yanki wallet.",
+                event.getEventId().toString(),
+                event.getSource().toString()
+        );
+    }
+
+    public Notification fromWalletUnlinkedDebitCard(WalletUnlinkedDebitCardEvent event) {
+        return build(
+                event.getPhone().toString(),
+                NotificationType.WALLET_UNLINKED_DEBIT_CARD,
+                "Debit card unlinked",
+                "Your debit card has been removed from your Yanki wallet.",
+                event.getEventId().toString(),
+                event.getSource().toString()
+        );
+    }
+
+    public Notification fromYankiPaymentCompleted(YankiPaymentCompletedEvent event) {
+        return build(
+                event.getSourcePhone().toString(),
+                NotificationType.YANKI_PAYMENT_COMPLETED,
+                "Yanki payment completed",
+                "Your Yanki payment was completed successfully.",
+                event.getEventId().toString(),
+                event.getSource().toString()
+        );
+    }
+
+    public Notification fromYankiPaymentFailed(YankiPaymentFailedEvent event) {
+        return build(
+                event.getSourcePhone().toString(),
+                NotificationType.YANKI_PAYMENT_FAILED,
+                "Yanki payment failed",
+                event.getReason().toString(),
+                event.getEventId().toString(),
+                event.getSource().toString()
         );
     }
 }

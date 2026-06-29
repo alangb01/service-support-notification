@@ -1,0 +1,43 @@
+openapi: 3.0.3
+info:
+  title: Notification Service API
+  version: v2
+  description: Extended notification delivery including push - Project II.
+
+paths:
+  /notifications/push:
+    post:
+      summary: Send push notification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PushNotificationRequest'
+      responses:
+        '202':
+          description: Push notification accepted
+
+  /notifications/email:
+    post:
+      summary: Send email notification
+      responses:
+        '202':
+          description: Email accepted
+
+  /notifications/sms:
+    post:
+      summary: Send SMS notification
+      responses:
+        '202':
+          description: SMS accepted
+
+components:
+  schemas:
+    PushNotificationRequest:
+      type: object
+      required: [deviceId, title, message]
+      properties:
+        deviceId: { type: string }
+        title: { type: string }
+        message: { type: string }

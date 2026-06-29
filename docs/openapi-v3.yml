@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: Notification Service API
+  version: v3
+  description: Event-driven notifications for banking ecosystem - Project III.
+
+paths:
+  /notifications/event:
+    post:
+      summary: Publish a notification event to Kafka
+      description: Used internally by microservices to trigger notifications via event-driven architecture.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationEventRequest'
+      responses:
+        '202':
+          description: Notification event published
+
+  /notifications/email:
+    post:
+      summary: Send email notification
+      responses:
+        '202':
+          description: Email accepted
+
+  /notifications/sms:
+    post:
+      summary: Send SMS notification
+      responses:
+        '202':
+          description: SMS accepted
+
+  /notifications/push:
+    post:
+      summary: Send push notification
+      responses:
+        '202':
+          description: Push accepted
+
+components:
+  schemas:
+    NotificationEventRequest:
+      type: object
+      required: [eventType, payload]
+      properties:
+        eventType:
+          type: string
+          enum:
+            - CUSTOMER_CREATED
+            - ACCOUNT_CREATED
+            - CARD_CREATED
+            - CREDIT_PAYMENT
+            - DEBIT_CARD_PAYMENT
+            - YANKI_PAYMENT
+            - THIRD_PARTY_PAYMENT
+            - AUDIT_EVENT
+        payload:
+          type: object
+          description: Raw event payload to be processed by notification handlers.

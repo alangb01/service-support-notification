@@ -1,0 +1,49 @@
+openapi: 3.0.3
+info:
+  title: Notification Service API
+  version: v1
+  description: Basic notification delivery - Project I.
+
+paths:
+  /notifications/email:
+    post:
+      summary: Send email notification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailNotificationRequest'
+      responses:
+        '202':
+          description: Email accepted for delivery
+
+  /notifications/sms:
+    post:
+      summary: Send SMS notification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SmsNotificationRequest'
+      responses:
+        '202':
+          description: SMS accepted for delivery
+
+components:
+  schemas:
+    EmailNotificationRequest:
+      type: object
+      required: [to, subject, message]
+      properties:
+        to: { type: string }
+        subject: { type: string }
+        message: { type: string }
+
+    SmsNotificationRequest:
+      type: object
+      required: [phoneNumber, message]
+      properties:
+        phoneNumber: { type: string }
+        message: { type: string }
