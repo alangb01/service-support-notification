@@ -16,7 +16,7 @@ import pe.nom.charlygastelo.app.notificationservice.infrastructure.adapter.in.re
 import pe.nom.charlygastelo.app.notificationservice.infrastructure.adapter.in.rest.response.NotificationResponse;
 
 @RestController
-@RequestMapping("/notifications")
+@RequestMapping("/api/notifications")
 @SecurityRequirement(name = "bearerAuth")
 @RequiredArgsConstructor
 public class NotificationController {
